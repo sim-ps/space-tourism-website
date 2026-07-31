@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+
+body {
+  cursor: url('./assets/shared/cursor.svg'), default;
+}
+
+a,
+li,
+button,
+#closeBtn,
+#hamBtn {
+  cursor: url('./assets/shared/pointer.svg'), pointer;
+}
+
+@theme {
+  --breakpoint-md: 768px;
+  --color-blue-900: rgb(11, 13, 23);
+  --color-blue-300: rgb(208, 214, 249);
+  --font-sans: 'Barlow', sans-serif;
+  --font-serif: 'Bellefair', serif;
+  --font-condensed: 'Barlow Condensed', sans-serif;
+
+  --text-preset-1: 144px;
+  --text-preset-2: 100px;
+  --text-preset-3: 56px;
+  --text-preset-4: 32px;
+  --text-preset-5: 28px;
+  --text-preset-6: 28px;
+  --text-preset-7: 14px;
+  --text-preset-8: 16px;
+  --text-preset-9: 18px;
+
+  --text-preset-2-tablet: 80px;
+  --text-preset-3-tablet: 40px;
+  --text-preset-4-tablet: 24px;
+  --text-preset-5-tablet: 20px;
+  --text-preset-9-tablet: 16px;
+
+  --text-preset-1-mobile: 80px;
+  --text-preset-2-mobile: 56px;
+  --text-preset-3-mobile: 24px;
+  --text-preset-4-mobile: 18px;
+  --text-preset-6-mobile: 16px;
+  --text-preset-7-mobile: 80px;
+  --text-preset-8-mobile: 14px;
+  --text-preset-9-mobile: 15px;
+
+  --background-image-home-mobile: url('./assets/home/background-home-mobile.jpg');
+  --background-image-home-tablet: url('./assets/home/background-home-tablet.jpg');
+  --background-image-home-desktop: url('./assets/home/background-home-desktop.jpg');
+
+  --background-image-destination-mobile: url('./assets/destination/background-destination-mobile.jpg');
+  --background-image-destination-tablet: url('./assets/destination/background-destination-tablet.jpg');
+  --background-image-destination-desktop: url('./assets/destination/background-destination-desktop.jpg');
+
+  --background-image-technology-mobile: url('./assets/technology/background-technology-mobile.jpg');
+  --background-image-technology-tablet: url('./assets/technology/background-technology-tablet.jpg');
+  --background-image-technology-desktop: url('./assets/technology/background-technology-desktop.jpg');
+
+  --background-image-crew-mobile: url('./assets/crew/background-crew-mobile.jpg');
+  --background-image-crew-tablet: url('./assets/crew/background-crew-tablet.jpg');
+  --background-image-crew-desktop: url('./assets/crew/background-crew-desktop.jpg');
+}
+
+@layer base {
+  body {
+    @apply bg-blue-900 text-white;
+  }
+
+  button {
+    @apply uppercase text-blue-300 active:text-white md:underline decoration-transparent hover:decoration-white/50 active:decoration-white transition-colors duration-300 underline-offset-15 decoration-[3px];
+  }
+  .li-active {
+    @apply decoration-[3px] decoration-white underline-offset-15 underline;
+  }
+  .nav-link {
+    @apply hover:border-r-[3px] hover:border-white/50 active:border-white md:hover:border-r-0 md:underline decoration-transparent hover:decoration-white/50 active:decoration-white transition-colors duration-300 underline-offset-45 decoration-[3px];
+  }
+
+  .nav-link-active {
+    @apply decoration-[3px] decoration-white border-r-[3px] md:border-r-0;
+  }
+
+  #explore-btn {
+    @apply bg-white transition-[outline] duration-300 hover:outline-88 outline-white/10 text-blue-900 rounded-full w-36 h-36 md:w-72 md:h-72 font-serif uppercase text-preset-4-mobile md:text-preset-4;
+  }
+
+  span:not(h1 span) {
+    @apply font-bold tracking-[2.7px];
+  }
+  :focus-visible {
+    @apply outline-3 outline-amber-300 outline-offset-15 rounded-2xl;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  .nav-link:focus-visible {
+    @apply outline-3 outline-amber-300 outline-offset-15 rounded-2xl;
+  }
+}
+
+@layer components {
+  .text-preset-6,
+  .text-preset-6-tablet,
+  .text-preset-6-mobile {
+    letter-spacing: 15%;
+  }
+
+  .text-preset-9,
+  .text-preset-9-tablet,
+  .text-preset-9-mobile {
+    font-family: var(--font-sans);
+    line-height: 180%;
+  }
+}
+
+@layer utilities {
+}
